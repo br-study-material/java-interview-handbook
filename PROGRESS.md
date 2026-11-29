@@ -8,7 +8,11 @@ See `BOOK_STRUCTURE.md` for the complete topic registry. JF-001 through JF-008 a
 
 ## Current focus
 
-**OOP-001 — Classes, objects and constructors**
+**Java OOP chapter independent technical review**
+
+OOP-001 through OOP-006 have complete first drafts and are in `Review`. Technical audit fixes are being applied before any topic may be marked `Complete`.
+
+Independent review on 2026-11-29 found and corrected circular initialization wording, static initialization failure behavior, payment null-key handling, account overflow/self-transfer, overload wording, and map ordering. Core standalone Java 21 blocks pass compilation validation; split-package and Spring-dependent snippets remain explicitly contextual examples.
 
 ## Java Fundamentals audit
 

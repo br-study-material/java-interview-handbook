@@ -34,12 +34,12 @@
 
 | ID | Topic | Canonical file | Priority | Status |
 |---|---|---|---|---|
-| OOP-001 | Classes, objects and constructors | `02-oop-and-language-design/01-classes-objects-constructors.md` | P0 | Not started |
-| OOP-002 | Four OOP pillars | `02-oop-and-language-design/02-oop-pillars.md` | P0 | Not started |
-| OOP-003 | Overloading, overriding and dynamic dispatch | `02-oop-and-language-design/03-overloading-overriding-dispatch.md` | P0 | Not started |
-| OOP-004 | Interfaces, abstract classes and composition | `02-oop-and-language-design/04-interfaces-abstract-classes-composition.md` | P0 | Not started |
-| OOP-005 | Access modifiers, static, final and initialization | `02-oop-and-language-design/05-modifiers-and-initialization.md` | P0 | Not started |
-| OOP-006 | Nested, inner, local and anonymous classes | `02-oop-and-language-design/06-nested-classes.md` | P2 | Not started |
+| OOP-001 | Classes, objects and constructors | `02-oop-and-language-design/01-classes-objects-constructors.md` | P0 | Review |
+| OOP-002 | Four OOP pillars | `02-oop-and-language-design/02-oop-pillars.md` | P0 | Review |
+| OOP-003 | Overloading, overriding and dynamic dispatch | `02-oop-and-language-design/03-overloading-overriding-dispatch.md` | P0 | Review |
+| OOP-004 | Interfaces, abstract classes and composition | `02-oop-and-language-design/04-interfaces-abstract-classes-composition.md` | P0 | Review |
+| OOP-005 | Access modifiers, static, final and initialization | `02-oop-and-language-design/05-modifiers-and-initialization.md` | P0 | Review |
+| OOP-006 | Nested, inner, local and anonymous classes | `02-oop-and-language-design/06-nested-classes.md` | P2 | Review |
 
 ## 03 — Core Java APIs
 

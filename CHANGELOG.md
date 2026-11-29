@@ -17,3 +17,7 @@ All notable documentation changes are recorded here.
 - Corrected JF-004 for Java 21 `when` guards in switch pattern matching.
 - Updated the Java Fundamentals landing page and registry status for JF-001 through JF-008.
 - Independently audited JF-001 through JF-008: corrected the JF-003 wrapper-boxing identity explanation and revalidated 24 standalone Java 21 code blocks successfully.
+- Added comprehensive OOP-001 through OOP-006 first drafts in `02-oop-and-language-design/` and updated the chapter landing page.
+- Moved all six OOP topics to `Review` pending final independent validation.
+- Fixed cyclic/static initialization descriptions, transfer overflow handling, null repository-key handling, map output ordering, and an overload-resolution contradiction found during review.
+- Independently re-audited OOP-001 through OOP-006 and corrected same-account transfer behavior and landing-page Markdown links.
