@@ -21,14 +21,14 @@
 
 | ID | Topic | Canonical file | Priority | Status |
 |---|---|---|---|---|
-| JF-001 | Java platform, JDK, JRE and JVM | `01-java-fundamentals/01-java-platform-jdk-jre-jvm.md` | P0 | In progress |
-| JF-002 | Compilation and execution lifecycle | `01-java-fundamentals/02-compilation-and-execution.md` | P0 | Not started |
-| JF-003 | Primitive types, wrappers and conversions | `01-java-fundamentals/03-types-and-conversions.md` | P0 | Not started |
-| JF-004 | Operators, control flow and loops | `01-java-fundamentals/04-control-flow.md` | P1 | Not started |
-| JF-005 | Java is pass-by-value | `01-java-fundamentals/05-pass-by-value.md` | P0 | Not started |
-| JF-006 | ==, equals() and object equality | `01-java-fundamentals/06-equality.md` | P0 | Not started |
-| JF-007 | hashCode() contract | `01-java-fundamentals/07-hashcode-contract.md` | P0 | Not started |
-| JF-008 | Immutability and defensive copying | `01-java-fundamentals/08-immutability.md` | P0 | Not started |
+| JF-001 | Java platform, JDK, JRE and JVM | `01-java-fundamentals/01-java-platform-jdk-jre-jvm.md` | P0 | Complete |
+| JF-002 | Compilation and execution lifecycle | `01-java-fundamentals/02-compilation-and-execution.md` | P0 | Complete |
+| JF-003 | Primitive types, wrappers and conversions | `01-java-fundamentals/03-types-and-conversions.md` | P0 | Complete |
+| JF-004 | Operators, control flow and loops | `01-java-fundamentals/04-control-flow.md` | P1 | Complete |
+| JF-005 | Java is pass-by-value | `01-java-fundamentals/05-pass-by-value.md` | P0 | Complete |
+| JF-006 | ==, equals() and object equality | `01-java-fundamentals/06-equality.md` | P0 | Complete |
+| JF-007 | hashCode() contract | `01-java-fundamentals/07-hashcode-contract.md` | P0 | Complete |
+| JF-008 | Immutability and defensive copying | `01-java-fundamentals/08-immutability.md` | P0 | Complete |
 
 ## 02 — OOP and Language Design
 

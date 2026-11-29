@@ -4,11 +4,17 @@ Last initialized: 2026-11-29
 
 ## Overall status
 
-See `BOOK_STRUCTURE.md` for the complete topic registry. All registered topics are initially `Not started`, except JF-001, which has an initial draft and is `In progress`.
+See `BOOK_STRUCTURE.md` for the complete topic registry. JF-001 through JF-008 are Complete.
 
 ## Current focus
 
-**JF-001 — Java platform, JDK, JRE and JVM**
+**OOP-001 — Classes, objects and constructors**
+
+## Java Fundamentals audit
+
+- JF-001 through JF-008 passed the independent technical quality audit on 2026-11-29.
+- The audit corrected JF-003's description of Java 21 wrapper boxing identity.
+- The audited topics remain `Complete`.
 
 ## Rules
 

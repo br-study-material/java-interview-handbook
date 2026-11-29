@@ -2,7 +2,7 @@
 topic_id: "JF-001"
 title: "Java Platform, JDK, JRE and JVM"
 part: "01-java-fundamentals"
-status: "In progress"
+status: "Complete"
 priority: "P0"
 java_baseline: "Java 21"
 last_reviewed: "2026-11-29"
@@ -208,7 +208,41 @@ Keep supported JDK distributions patched. Minimize unnecessary runtime component
 
 ### 2-minute answer
 
-Expand with the compilation lifecycle, class loading, verification, linking, initialization and possible JIT compilation. Mention that platform-specific native dependencies can still affect portability.
+"At source level, Java defines types and statements, while the Java platform adds the runtime model and standard libraries. `javac` reads Java source and emits class files containing bytecode. When `java` starts an application, the JVM implementation loads the main class, verifies and links it as needed, initializes it, and begins execution. HotSpot may then interpret and JIT-compile frequently executed bytecode.
+
+The JDK is the development distribution: it includes tools such as `javac`, the Java launcher and diagnostics, together with runtime components. JRE was the traditional packaging term for runtime-only components. Since Java 9, modular images and custom runtime images are common, so I distinguish the historical meaning of JRE from how a specific vendor packages Java 21.
+
+Platform independence comes from the portable class-file format, not from every application being automatically portable. Native libraries, OS-specific APIs and container assumptions can still introduce platform dependencies."
+
+### Deep-dive answer
+
+Separate the specification from implementation:
+
+- The Java Language Specification defines Java source semantics.
+- The Java Virtual Machine Specification defines class-file structure and required JVM behavior.
+- `javac` is a compiler implementation, while other conforming compilers may exist.
+- HotSpot is an OpenJDK JVM implementation. It contains a specific interpreter, JIT compiler, memory manager and garbage collectors.
+- A Java 21 vendor distribution determines packaging, support, update policy and occasionally distribution-specific components.
+
+In a production interview, connect this to deployment: use a supported JDK or custom runtime image, verify vendor/build/architecture, include required modules or native dependencies, and keep diagnostic access proportionate to security and operational requirements.
+
+## 11.1 Comparisons
+
+| Concept | Guarantees / purpose | Java 21 packaging reality | Common interview trap |
+|---|---|---|---|
+| JLS | Syntax and source-language semantics | No change to the general purpose of the JLS | Calling a JLS rule a JVM implementation behavior |
+| JVMS | Class-file format and abstract runtime rules | Applies to conforming JVM implementations | Treating every JVM as HotSpot |
+| JDK | Development tools plus runtime components | Distribution-specific tool set and support | Assuming every deployment must install a full JDK |
+| JRE | Historical runtime packaging concept | Modern distributions vary; custom runtime images are common | Saying a separate JRE is always required |
+| HotSpot | OpenJDK/OpenJDK-derived JVM implementation | The JIT, garbage collectors and diagnostics vary with build and release | Equating HotSpot with the JVM specification |
+
+## 11.2 Senior-level follow-up scenarios
+
+**A deployment fails only on ARM64 while the same JAR works on x86-64.** First verify that the JAR itself is architecture-neutral and that the failure comes from native libraries, JNI dependencies, container base images or CPU-architecture-specific configuration. Java portability does not repair native mismatch.
+
+**A smaller container image is required.** A custom runtime created with `jlink` can reduce unnecessary modules, but it must include all required modules and native dependencies. Removing diagnostic tools or tools required by the operating model should be a deliberate deployment decision.
+
+**A support incident requires heap analysis.** A custom minimal runtime may need tools supplied separately or an alternative attachment strategy. Production images should be patchable and preserve enough diagnostics for a documented response process.
 
 ## 12. Quick revision
 
@@ -227,15 +261,31 @@ Expand with the compilation lifecycle, class loading, verification, linking, ini
 - [ ] Inspect the class file using `javap -c HelloJava`.
 - [ ] Explain why a Java application can still have platform-specific dependencies.
 - [ ] Explain the difference between JVM specification and a JVM implementation.
+- [ ] Use `java -version` and `javap -v HelloJava.class`; identify the runtime vendor, build and major class-file version.
+- [ ] Build a custom runtime with `jlink --add-modules java.base` and explain its limitations.
+- [ ] Sketch the source-to-bytecode-to-JIT flow for a warm method.
+- [ ] Give a one-minute answer that separates the JLS, JVMS and JVM implementation.
 
 ## 14. References
 
-- [Java SE 21 Documentation](https://docs.oracle.com/en/java/javase/21/)
-- [Java Virtual Machine Specification, Java SE 21](https://docs.oracle.com/javase/specs/jvms/se21/html/)
-- [Java Language Specification, Java SE 21](https://docs.oracle.com/javase/specs/jls/se21/html/)
-- [OpenJDK](https://openjdk.org/)
+| Source | What it verifies | Version / date checked |
+|---|---|---|
+| [Java SE 21 Documentation](https://docs.oracle.com/en/java/javase/21/) | Java 21 platform documentation and tool overview | Java 21, checked 2026-11-29 |
+| [Java Virtual Machine Specification, Java SE 21](https://docs.oracle.com/javase/specs/jvms/se21/html/) | JVM abstraction, class-file format and runtime requirements | Java SE 21, checked 2026-11-29 |
+| [Java Language Specification, Java SE 21](https://docs.oracle.com/javase/specs/jls/se21/html/) | Java language syntax and source semantics | Java SE 21, checked 2026-11-29 |
+| [JEP 200: The Modular JDK](https://openjdk.org/jeps/200) | Module-system organization of the JDK | JDK 9, checked 2026-11-29 |
+| [OpenJDK](https://openjdk.org/) | OpenJDK projects and implementations | Checked 2026-11-29 |
+| [Oracle `jlink` documentation](https://docs.oracle.com/en/java/javase/21/docs/specs/man/jlink.html) | Custom Java runtime image creation | Java 21, checked 2026-11-29 |
+| [Oracle `javap` documentation](https://docs.oracle.com/en/java/javase/21/docs/specs/man/javap.html) | Disassembling class files | Java 21, checked 2026-11-29 |
 
-## 15. Open questions / items to verify
+## 15. Verification notes
 
-- Add a vendor-specific comparison of current Java 21 distribution packaging if a particular deployment target is selected.
-- Add a deeper class-loading sequence in the canonical JVM class-loading chapter and link to it here.
+- Verified against the Java 21 SE documentation and specifications available from Oracle.
+- Java 21 is the handbook baseline; exact tool packaging and support terms remain vendor-specific.
+- JRE terminology is explained historically and qualified for modular, JDK-based, and custom-runtime distributions.
+- JVM, JIT and diagnostic behavior may vary between HotSpot builds and other JVM implementations.
+- No benchmark, vendor distribution default or implementation-specific threshold is assumed.
+
+## 16. Open questions / items to verify
+
+- JDK distribution-specific packaging should be verified when a concrete vendor or deployment target is selected.
